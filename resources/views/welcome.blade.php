@@ -46,20 +46,20 @@
                                 <div class="card rounded-0">
                                     <!-- News Head -->
                                     <div class="news-head" style="height: auto">
-                                        <img src="{{asset('public/images')}}/home/A.M Amirul Islam Bhuiyam.jpg" alt="#">
+                                        <img src="{{asset('public/images')}}/home/Sudhir Chowdhury.jpg" alt="#">
                                     </div>
-                                    <h6 class="text-center mt-2"><strong> A.M Amirul Islam Bhuiyan</strong></h6>
+                                    <h6 class="text-center mt-2"><strong>Sudhir Chowdhury</strong></h6>
                                     <h6 class="text-center mb-2 text-success">President</h6>
                                 </div>
                             </div>
-                            
+                         
                             <div class="col-8  m-auto mt-2">
                                 <div class="card rounded-0">
                                     <!-- News Head -->
                                     <div class="news-head" style="height: auto">
-                                        <img src="{{asset('public/images')}}/home/Joyanta Kumer Deb.jpg" alt="#">
+                                        <img src="{{asset('public/images')}}/home/Md. Gias Uddin Khan.jpg" alt="#">
                                     </div>
-                                    <h6 class="text-center mt-2"><strong>Joyanta Kumar Deb</strong></h6>
+                                    <h6 class="text-center mt-2"><strong>Md. Gias Uddin Khan</strong></h6>
                                     <h6 class="text-center mb-2 text-success">Secretary General</h6>
                                 </div>
                             </div>
@@ -101,10 +101,10 @@
                 </div> --}}
                 <div class="col-lg-12 col-12">
                     <div class="card p-4">
-                        <h4 class="text-center mb-4">-: BAFIITA Secretariat : -</h4>
+                        <h4 class="text-center mb-4">BAFIITA Secretariat</h4>
                         <p style="line-height: 30px">
                             <strong>Registered Address:</strong> 63/C, Asad Avenue, Mohammadpur, Dhaka- 1207<br>
-                            <strong>Mailing Address:</strong> 21/1, Zigatola, Dhanmondi, Dhaka-1209<br>
+                            <strong>Mailing Address:</strong> Roseville (1st Floor), Flat-B-1, Block-E, 1/10, Lalmatia Housing Estate, Mohammadpur, Dhaka-1207<br>
                             <strong>Cell:</strong> 01727-212747 <br>
                             <strong>WhatsApp:</strong> 01727212747 <br>
                             <strong>Facebook:</strong> BAFIITA Secretariat <br>

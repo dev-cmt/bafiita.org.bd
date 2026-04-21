@@ -17,16 +17,32 @@
                             @csrf
                             @method('PUT')
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-12">
                                     <div class="form-group row">
-                                        <label class="col-lg-6 col-form-label">Title</label>
-                                        <div class="col-lg-6">
+                                        <label class="col-lg-3 col-form-label">Title</label>
+                                        <div class="col-lg-9">
                                             <input type="text" name="title" id="title" value="{{ old('title', $blog->title) }}" class="form-control @error('title') is-invalid @enderror" required>
                                             @error('title')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
                                             @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group row">
+                                        <label class="col-lg-6 col-form-label">Cover Photo</label>
+                                        <div class="col-lg-4">
+                                            <input type="file" name="image_path" id="image_path" class="form-control @error('image_path') is-invalid @enderror" value="{{ old('image_path', $blog->image_path) }}">
+                                            @error('image_path')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                            @enderror
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <img src="{{asset('public/' . $blog->image_path )}}" height="40" alt="">
                                         </div>
                                     </div>
                                 </div>

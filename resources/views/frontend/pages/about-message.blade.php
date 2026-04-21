@@ -30,9 +30,9 @@
                         <tr>
                             <td>
                                 <div class="news-head" style="height: auto">
-                                     <img src="{{asset('public/images')}}/home/A.M Amirul Islam Bhuiyam.jpg" alt="#">
+                                     <img src="{{asset('public/images')}}/home/Sudhir Chowdhury.jpg" alt="#">
                                 </div>
-                                <h4 class="text-center mt-4">A.M Amirul Islam Bhuiyan</h4>
+                                <h4 class="text-center mt-4">Sudhir Chowdhury</h4>
                                 <h5 class="text-center my-2 text-success">President</h5>
                             </td>
                             <td>
@@ -67,9 +67,9 @@
                         <tr>
                             <td>
                                 <div class="news-head" style="height: auto">
-                                    <img src="{{asset('public/images')}}/home/Joyanta Kumer Deb.jpg" alt="#">
+                                    <img src="{{asset('public/images')}}/home/Md. Gias Uddin Khan.jpg" alt="#">
                                 </div>
-                                <h4 class="text-center mt-4">Joyanta Kumar Deb</h4>
+                                <h4 class="text-center mt-4">Md. Gias Uddin Khan</h4>
                                 <h5 class="text-center my-2 text-success">Secretary General</h5>
                             </td>
                             <td><h6>Message from Present Secretary General</h6>
@@ -123,9 +123,9 @@
                         <tr>
                             <td>
                                 <div class="news-head" style="height: auto">
-                                    <img src="{{asset('public/images')}}/home/Sudhir Chowdhury.jpg" alt="#">
+                                    <img src="{{asset('public/images')}}/home/A.M Amirul Islam Bhuiyam.jpg" alt="#">
                                 </div>
-                                <h4 class="text-center mt-4">Sudhir Chowdhury</h4>
+                                <h4 class="text-center mt-4">A.M Amirul Islam Bhuiyam</h4>
                                 <h5 class="text-center my-2 text-success">Founder President</h5>
                             </td>
                             <td>

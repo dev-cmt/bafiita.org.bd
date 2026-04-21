@@ -233,9 +233,10 @@ class MemberController extends Controller
 
                     // Sanitize the file name to remove invalid characters
                     $sanitizedUserName = preg_replace('/[^A-Za-z0-9_\-]/', '_', strtolower(trim($userPhoto->name)));
-                    $profilePhotoPath = 'images/profile/' . $userPhoto->id . '_' . $sanitizedUserName . '.' . $fileExtension;
+                    // $profilePhotoPath = 'images/profile/' . $userPhoto->id . '_' . $sanitizedUserName . '.' . $fileExtension;
+                    $profilePhotoPath = $userPhoto->id . '_' . $sanitizedUserName . '.' . $fileExtension;
 
-                    $destinationPath = public_path($profilePhotoPath);
+                    $destinationPath = public_path('images/profile/' . $profilePhotoPath);
 
                     // Ensure the directory exists
                     if (!is_dir(dirname($destinationPath))) {

@@ -19,7 +19,7 @@
                                 <div class="meta">
                                     <div class="meta-left">
                                         <span class="author"><a href="#"><img src="{{asset('public/images')}}/blog/notice-1.png" alt="#">BAFIITA</a></span>
-                                        <span class="date"><i class="fa fa-clock-o"></i>{{ $item->created_at->format('d F Y') }}</span>
+                                        <span class="date"><i class="fa fa-clock-o"></i>{{ $data->created_at->format('d F Y') }}</span>
                                     </div>
                                     <div class="meta-right">
                                         <span class="comments"><a href="#"><i class="fa fa-comments"></i>0 Comments</a></span>
@@ -29,7 +29,7 @@
                                 <!-- News Text -->
                                 <div class="news-text">
                                     {!! $data->content !!}
-                                    <a href="http://agrilife24.com/2021/2018-02-24-11-10-23/4064-bafita-29oct.html">Source by: http://agrilife24.com/2021/2018-02-24-11-10-23/4064-bafita-29oct.html</a>
+                                    <!--<a href="http://agrilife24.com/2021/2018-02-24-11-10-23/4064-bafita-29oct.html">Source by: http://agrilife24.com/2021/2018-02-24-11-10-23/4064-bafita-29oct.html</a>-->
                                 </div><br>
                                 <div class="blog-bottom">
                                     <!-- Social Share -->

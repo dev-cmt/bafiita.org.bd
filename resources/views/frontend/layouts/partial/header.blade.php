@@ -48,7 +48,7 @@
                                     <li><a href="#">Committee<i class="icofont-rounded-down"></i></a>
                                         <ul class="dropdown">
                                             <li><a href="{{route('page.committee', 1)}}">Present Executive Committee</a></li>
-                                            <li><a href="{{route('page.committee', 2)}}">Past Executive Committee(2021-2023)</a></li>
+                                            <li><a href="{{route('page.committee', 2)}}">Past Executive Committee(2023-2025)</a></li>
                                         </ul>
                                     </li>
                                     <li><a href="#">Members<i class="icofont-rounded-down"></i></a>

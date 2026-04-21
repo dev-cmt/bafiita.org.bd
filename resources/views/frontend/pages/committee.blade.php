@@ -14,7 +14,7 @@
             @if ($committeesType == 1)
             <h2>Present Executive Committee</h2>
             @elseif($committeesType == 2)
-            <h2>BAFIITA Executive Committee MEMBER’S 2021-2023</h2>
+            <h2>BAFIITA Executive Committee MEMBER’S 2023-2025</h2>
             @else
             <h2>President & Secretary Profile</h2>
             @endif
@@ -25,6 +25,211 @@
         <div class="row">
             @if ($committeesType == 1)
             <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Sudhir Chowdhury.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Sudhir Chowdhury</h5>
+                    <h6 class="text-danger">President</h6>
+                    <h6 class="text-danger">Rep: M/S. Chowdhury Enterprise</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Md. Gias Uddin Khan.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Md. Gias Uddin Khan</h5>
+                    <h6 class="text-danger">Secretary General</h6>
+                    <h6 class="text-danger">Rep : H & K Feed Products.</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Md. Farook.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Md. Farook</h5>
+                    <h6 class="text-danger">Snr. Vice- President</h6>
+                    <h6 class="text-danger">Rep:Faisal Trading Company</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Md. Jahirul Islam.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Md. Jahirul Islam</h5>
+                    <h6 class="text-danger">Vice- President</h6>
+                    <h6 class="text-danger">M/S. Modina Trading Corporation</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Md. Anwarul Haque.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Md. Anwarul Haque</h5>
+                    <h6 class="text-danger">Vice- President</h6>
+                    <h6 class="text-danger">Rep : P & P Trading</h6>
+                </div>
+            </div>
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Altaf Hossain Biswas.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Altaf Hossain Biswas</h5>
+                    <h6 class="text-danger">Joint Secretary</h6>
+                    <h6 class="text-danger">Rep : M/S BTC Trading</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Md. Khurshed Alam.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Md. Khurshed Alam</h5>
+                    <h6 class="text-danger">Treasurer</h6>
+                    <h6 class="text-danger">Rep :Taj Ready Feed</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Md. Anamul Haque Molah.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Md. Anamul Haque Molah</h5>
+                    <h6 class="text-danger">Organizing Secretary</h6>
+                    <h6 class="text-danger">Rep : M/S. Enam Traders</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Mohammad Shah Akram.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Mohammad Shah Akram</h5>
+                    <h6 class="text-danger">Social Welfare Secretary</h6>
+                    <h6 class="text-danger">Rep. M/S. Akram & Brothers</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Mohammad Mansur Meah.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Mohammad Mansur Meah</h5>
+                    <h6 class="text-danger">Press Secretary</h6>
+                    <h6 class="text-danger">Rep : Bogdad Pellet Feed</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Joyanta Kumer Deb.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Joyanta Kumer Deb</h5>
+                    <h6 class="text-danger">Executive Member</h6>
+                    <h6 class="text-danger">Rep : Nature Care Manufacturing Industries Limited.</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Dr. Rashedul Jakir.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Dr. Rashedul Jakir</h5>
+                    <h6 class="text-danger">Executive Member</h6>
+                    <h6 class="text-danger">Rep. R.R Agro Traders</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Md. Selim Reza Hiron.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Md. Selim Reza Hiron</h5>
+                    <h6 class="text-danger">Executive Member</h6>
+                    <h6 class="text-danger">Rep. Progress Agrovet</h6>
+                </div>
+            </div>
+            
+             <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Abdullah Al Azim.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Abdullah Al Azim</h5>
+                    <h6 class="text-danger">Executive Member</h6>
+                    <h6 class="text-danger">Rep : Wiscman Guidance Limited</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Shah Mohammad Sagir.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Shah Mohammad Sagir</h5>
+                    <h6 class="text-danger">Executive Member</h6>
+                    <h6 class="text-danger">Rep : M/S. Tareq Enterprise</h6>
+                </div>
+            </div>
+            
+             <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/A.M Amirul Islam Bhuiyam.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">A.M Amirul Islam Bhuiyam</h5>
+                    <h6 class="text-danger">Ex Officio</h6>
+                    <h6 class="text-danger">Rep : Islam Enterprise</h6>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 mb-3">
+                <div class="bg-white border text-center p-4">
+                    <div>
+                        <img src="{{asset('public/images')}}/ec/Md. Helal Uddin.jpg" class="img-fluid" alt=""
+                            style="height: 100%">
+                    </div>
+                    <h5 class="mt-4">Md. Helal Uddin</h5>
+                    <h6 class="text-danger">Ex-Officio</h6>
+                    <h6 class="text-danger">Rep : M/S. Helal Enterprise</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+        @elseif($committeesType == 2)
+             <div class="col-lg-3 mb-3">
                 <div class="bg-white border text-center p-4">
                     <div>
                         <img src="{{asset('public/images')}}/ec/A.M Amirul Islam Bhuiyam.jpg" class="img-fluid" alt=""
@@ -193,17 +398,7 @@
                     <h6 class="text-danger">Rep : M/S. Enam Traders</h6>
                 </div>
             </div>
-            <div class="col-lg-3 mb-3">
-                <div class="bg-white border text-center p-4">
-                    <div>
-                        <img src="{{asset('public/images')}}/ec/Sudhir Chowdhury.jpg" class="img-fluid" alt=""
-                            style="height: 100%">
-                    </div>
-                    <h5 class="mt-4">Sudhir Chowdhury</h5>
-                    <h6 class="text-danger">Ex-Officio</h6>
-                    <h6 class="text-danger">Rep: M/S. Chowdhury Enterprise</h6>
-                </div>
-            </div>
+          
             <div class="col-lg-3 mb-3">
                 <div class="bg-white border text-center p-4">
                     <div>
@@ -215,9 +410,12 @@
                     <h6 class="text-danger">Rep : M/S. Helal Enterprise</h6>
                 </div>
             </div>
+        <!-- 21-23-->
+        <div class="section-title">
+         <h2>BAFIITA Executive Committee MEMBER’S 2021-2023</h2>
+            <img src="{{asset('public/images')}}/section-img.png" alt="#">
         </div>
-        @elseif($committeesType == 2)
-        <div class="row">
+              <div class="row">
             <div class="col-lg-3 mb-3">
                 <div class="bg-white border text-center p-4">
                     <div>
@@ -390,6 +588,9 @@
                 </div>
             </div>
         </div>
+         <!-- 21-23-->
+        
+        
         <!-- 19-21-->
          <div class="section-title">
          <h2>BAFIITA Executive Committee MEMBER’S 2019-2021</h2>

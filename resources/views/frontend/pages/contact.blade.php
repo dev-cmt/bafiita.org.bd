@@ -10,7 +10,7 @@
                     <div class="col-lg-6">
                         <div class="contact-us-left">
                             <div class="position-relative rounded overflow-hidden h-100">
-                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.685007169082!2d90.36076787373086!3d23.758609588464083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755bf59a178a21f%3A0xd2b98ce1536a8bca!2s63c%20Asad%20Ave%2C%20Dhaka%201207!5e0!3m2!1sen!2sbd!4v1705921241135!5m2!1sen!2sbd" width="600" height="550" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2705.5600679196727!2d90.36314387373076!3d23.7547652886118!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755bf55e5d15555%3A0x8531ce37402d3634!2sBAFIITA!5e1!3m2!1sen!2sbd!4v1775582175134!5m2!1sen!2sbd" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                              </div>
                         </div>
                     </div>
@@ -86,12 +86,12 @@
                     </div>
                     <!--/End single-info -->
                     <!-- single-info -->
-                    <div class="col-lg-4 col-12 ">
+                    <div class="col-lg-8 col-12 ">
                         <div class="single-info">
                             <i class="icofont-google-map"></i>
                             <div class="content">
-                                <h3>63/C, Asad Avenue</h3>
-                                <p>Mohammadpur, Dhaka-1207.</p>
+                                <h3>Basic Rose Ville </h3>
+                                <p style: font-size="5px;">1st Floor, Flat: B-1, Block: E, 1/10, Lalmatia Housing Estate, Satmasjid Road (Beside of City & Al-Noor Eye Hospital) Mohammadpur, Dhaka-1207</p>
                             </div>
                         </div>
                     </div>
@@ -101,8 +101,9 @@
                         <div class="single-info">
                             <i class="icofont icofont-wall-clock"></i>
                             <div class="content">
-                                <h3>Mon - Sat: 8am - 5pm</h3>
-                                <p>Sunday Closed</p>
+                                <p>Office Time Schedule<p>
+                                <p>Saturday - Thursday: 9:30AM to 5:00PM</p>
+                                <p>Friday Closed</p>
                             </div>
                         </div>
                     </div>

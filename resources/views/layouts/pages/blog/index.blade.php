@@ -15,6 +15,7 @@
                         <table id="example3" class="table-auto w-full mt-4">
                             <thead>
                                 <tr>
+                                    <th class="px-4 py-2">Img</th>
                                     <th class="px-4 py-2">Title</th>
                                     <th class="px-4 py-2">Author</th>
                                     <th class="px-4 py-2">Status</th>
@@ -24,6 +25,7 @@
                             <tbody>
                                 @foreach($data as $row)
                                 <tr>
+                                    <td class="px-4 py-2"><img src="{{asset('public/' . $row->image_path )}}" height="40" alt=""></td>
                                     <td class="px-4 py-2">{{ $row->title }}</td>
                                     <td class="px-4 py-2">{{ $row->author->name }}</td>
                                     <td>
