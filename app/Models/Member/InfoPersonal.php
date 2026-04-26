@@ -21,22 +21,30 @@ class InfoPersonal extends Model
         'memebrBloodGroup',
         'memberPhoneNo',
         'memberEmail',
+        'present_address',
+        'parmanent_address',
+        'marrital_status',
+        'spouse_dob',
+        'number_child',
+        'em_name',
+        'em_phone',
+        'em_rleation',
 
         'qualificationName',
-        
+
         'nomineeName',
         'nomineeNID',
         'nomineeFather',
         'nomineeMother',
         'nomineeRelation',
         'nomineeDesignation',
-        
+
         'bankBranceName',
         'modePayment',
         'totalAmount',
         'paymentDate',
         'moneyReceiptNo',
-        
+
         'kOneCompanyName',
         'kOneMemberName',
         'kOneMembershipNo',
@@ -44,7 +52,7 @@ class InfoPersonal extends Model
         'kTwoCompanyName',
         'kTwoMemberName',
         'kTwoMembershipNo',
-        
+
         'description',
         'status',
         'member_id',

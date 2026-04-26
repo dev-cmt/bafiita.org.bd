@@ -27,7 +27,8 @@
                                     <td><img class="img-fluid" src="{{ asset('public/images/profile/' . $row->profile_photo_path) }}" width="40" height="40" alt=""></td>
                                     <td>
                                         <strong>Name: </strong>{{ $row->name }} <br>
-                                        <strong>Email: </strong><a href="mailto:{{ $row->email }}">{{ $row->email }}</a>
+                                        {{-- <strong>Email: </strong><a href="mailto:{{ $row->email }}">{{ $row->email }}</a> --}}
+                                        <strong>Company: </strong>{{ $row->infoCompany->companyName ?? 'null' }}
                                     </td>
                                     <td>
                                         <a href="{{ route('member-document.downloadZipFile', $row->id) }}" target="_blank" class="btn btn-sm btn-secondary p-1 px-2 m-1">
@@ -136,7 +137,7 @@
                             </table>
                         </div>
                     </div>
-                
+
 
             </div>
         </div>
@@ -171,7 +172,8 @@
                                     <td><img class="img-fluid" src="{{ asset('public/images/profile/' . $row->profile_photo_path) }}" width="40" height="40" alt=""></td>
                                     <td>
                                         <strong>Name: </strong>{{ $row->name }} <br>
-                                        <strong>Email: </strong><a href="mailto:{{ $row->email }}">{{ $row->email }}</a>
+                                        {{-- <strong>Email: </strong><a href="mailto:{{ $row->email }}">{{ $row->email }}</a> --}}
+                                        <strong>Company: </strong>{{ $row->infoCompany->companyName ?? 'null' }}
                                     </td>
                                     <td>
                                         <strong>Member Code: </strong>{{ $row->member_code ?? 'null' }} <br>

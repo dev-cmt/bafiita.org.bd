@@ -16,7 +16,7 @@
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{{asset('public/frontend')}}/css/bootstrap.min.css">
-    <!-- Nice Select CSS 
+    <!-- Nice Select CSS
     <link rel="stylesheet" href="{{asset('public/frontend')}}/css/nice-select.css">-->
     <!-- Font Awesome CSS -->
     <link rel="stylesheet" href="{{asset('public/frontend')}}/css/font-awesome.min.css">
@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="{{asset('public/frontend')}}/css/responsive.css">
     <link rel="stylesheet" href="{{asset('public/frontend')}}/css/style.css">
     <link rel="stylesheet" href="{{asset('public/frontend')}}/css/custom.css">
-    
+
     @yield('style')
 </head>
 <body>
@@ -52,7 +52,7 @@
             <div class="loader-outter"></div>
             <div class="loader-inner"></div>
 
-            <div class="indicator"> 
+            <div class="indicator">
                 <svg width="16px" height="12px">
                     <polyline id="back" points="1 6 4 6 6 11 10 1 12 6 15 6"></polyline>
                     <polyline id="front" points="1 6 4 6 6 11 10 1 12 6 15 6"></polyline>
@@ -72,6 +72,7 @@
         <li>Bank Name: PUBALI BANK LTD.</li>
         <li>Branch Name: Asad Avenue Branch, Mohammadpur,<br>Dhaka-1207.</li>
         <div class="button">
+            <a href="{{route('member_requirement')}}" target="_blank" class="btn">Member Requirement</a>
             <a href="{{route('member_register.create')}}" target="_blank" class="btn">New Membership</a>
             <a href="{{route('member_renew.create')}}" target="_blank" class="btn">Renew Membership</a>
             <a href="{{route('login')}}" target="_blank" class="btn">Login</a>
@@ -80,7 +81,7 @@
     @endguest
 
     @include('frontend.layouts.partial.header')
-    
+
     @if (Route::currentRouteName() == '/')
         @include('frontend.layouts.partial.slider')
     @else
@@ -111,7 +112,7 @@
     <script src="{{asset('public/frontend')}}/js/slicknav.min.js"></script>
     <!-- ScrollUp JS -->
     <script src="{{asset('public/frontend')}}/js/jquery.scrollUp.min.js"></script>
-    <!-- Niceselect JS 
+    <!-- Niceselect JS
     <script src="{{asset('public/frontend')}}/js/niceselect.js"></script>-->
     <!-- Tilt Jquery JS -->
     <script src="{{asset('public/frontend')}}/js/tilt.jquery.min.js"></script>
@@ -139,7 +140,7 @@
                 $(".pro-features").toggleClass("active");
             });
         });
-        
+
         //-----Clients
         $(document).ready(function() {
             $("#owl-clients").owlCarousel({
@@ -149,7 +150,7 @@
                 dots:false,
                 autoPlay : 3000,
             });
-        
+
             $('.link').on('click', function (event) {
                 var $this = $(this);
                 if ($this.hasClass('clicked')) {
@@ -158,7 +159,7 @@
                     $this.css('background', '#7fc242').addClass('clicked');
                 }
             });
-        
+
         });
 
 

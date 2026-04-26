@@ -1,12 +1,12 @@
 <x-guest-layout>
-    
+
     <div class="bg-dark" style="min-height:100%; background-image: url('{{asset('public/images')}}/pages/registation-bg.jpg'); background-repeat: no-repeat; background-size: cover; background-attachment: fixed; overflow:hidden;">
 
         <div class="from-wrapper container">
             <div class="d-flex justify-content-center mb-4">
                 <a href="{{route('/')}}"><img src="{{asset('public/images')}}/logo.png" alt="" width="150"></a>
             </div>
-            
+
             <form class="card" data-action="{{ route('member_register.store') }}" method="POST" enctype="multipart/form-data" id="add-user-form">
                 @csrf
                 <div class="card-body" style="opacity: 0.9">
@@ -27,8 +27,8 @@
                     </p>
                     <p>Dear Sir, <br>
                      I/we are applying to get registered/enlisted Membership in the following type with your Association. l/we are providing the detailed information below: </p>
- 
-                    
+
+
                     <!-- Document Candidate Section -->
                     <div class="bar" data-label="A" data-title="Business Information"></div>
                     <div class="row">
@@ -125,7 +125,7 @@
                             <input type="date" name="rjscIncorporationDate" class="form-control" value="">
                         </div>
                     </div>
-                    
+
                     <!-- Document Candidate Section -->
                     <div class="bar" data-label="C" data-title="Trading Brand/Products & Service"></div>
                     <div class="row pt-4">
@@ -317,7 +317,7 @@
                         </div>
                     </div>
 
-                    
+
                     <!-- Document Candidate Section -->
                     <div class="bar" data-label="I" data-title="Recommendation Information"></div>
                     <h6 class="text-primary pt-4">K1 Proposed by BAFIITA Members</h6>
@@ -424,7 +424,7 @@
                         </div>
                     </div>--}}
                     <h6 class="text-primary text-center my-4">কোম্পানীর ক্ষেত্রে নিন্মোক্ত সার্টিফিকেট সমূহ সংযুক্ত করতে হবে।</h6>
-                    
+
                     <div class="row mb-2">
                         <label for="" class="form-label col-md-4">কোম্পানীর সংঘস্মারক/সংঘবিধ এর ফটোকপি </label>
                         <div class="col-md-8">
@@ -458,104 +458,6 @@
                 </div>
             </form>
 
-            <div class="card mt-4">
-                <div class="card-body">
-                    <div class="d-flex justify-content-center mb-4">
-                <a href="{{route('/')}}"><img src="{{asset('public/images')}}/checkit.jpg" alt="" width="750"></a>
-            </div>
-                     <!--<p>আপনার প্রতিষ্ঠানের সদস্যপদ গ্রহণের জন্য অত্র এসোসিয়েশনের আবেদনপত্রের সাথে সংযুক্তি করে নিন্মলিখিত হালনাগাদ প্রয়োজনীয় সার্টিফিকেট সমূহ প্রথম শ্রেনীর গেজেটেট কর্মকর্তা দ্বারা সত্যায়িত করে বাংলাদেশ এগ্রো ফিড ইনগ্রিডিয়েন্টস ইম্পোটার্স এন্ড ট্রেডার্স এসোসিয়েশন (বাফিটা), ৬৩/সি, আসাদ এভিনিউ, মাদার্স হোম (৬ষ্ঠ-তলা), মোহাম্মাদপুর, ঢাকা-১২০৭ এই ঠিকানায় প্রেরণ করতে হবে।</p>
-                    <div class="table-responsive">
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th colspan="3" class="text-center">দাতা সদস্য</th>
-                                    <th colspan="3" class="text-center">সাধারন সদস্য</th>
-                                </tr>
-                                <tr>
-                                    <th class="text-center">ক্রমিক নং</th>
-                                    <th class="text-center">বিবরন</th>
-                                    <th class="text-center">টাকা</th>
-                                    <th class="text-center">ক্রমিক নং</th>
-                                    <th class="text-center">বিবরন</th>
-                                    <th class="text-center">টাকা</th>
-                                </tr>
-                            </thead>                            
-                            <tbody>
-                                <tr>
-                                    <td>ক।</td>
-                                    <td>আবেদন ফরম</td>
-                                    <td>= ৩,০০০/-</td>
-                                    <td>ক।</td>
-                                    <td>আবেদন ফরম</td>
-                                    <td>= ৩,০০০/-</td>
-                                </tr>
-                                <tr>
-                                    <td>খ।</td>
-                                    <td>সদস্য ভর্তি ফি</td>
-                                    <td>= ৫০,০০০/-</td>
-                                    <td>খ।</td>
-                                    <td>সদস্য ভর্তি ফি</td>
-                                    <td>= ৫০,০০০/-</td>
-                                </tr>
-                                <tr>
-                                    <td>গ।</td>
-                                    <td>বার্ষিক চাঁদা (চলতি বছর)</td>
-                                    <td>= ১৫,০০০/-</td>
-                                    <td>গ।</td>
-                                    <td>বার্ষিক চাঁদা (চলতি বছর)</td>
-                                    <td>= ১৫,০০০/-</td>
-                                </tr>
-                                <tr>
-                                    <td colspan="1">ঘ।</td>
-                                    <td colspan="1">সংগঠনিক উন্নয়ণ তহবিল</td>
-                                    <td colspan="1">= ৪০,০০০/-</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                </tr>
-                                <tr>
-                                    <td colspan="2" class="text-right">সর্ব মোট</td>
-                                    <td colspan="1">= ১,০৮,০০০/-</td>
-                                    <td colspan="2" class="text-right">সর্ব মোট</td>
-                                    <td colspan="1">= ৬৮,০০০/-</td>
-                                </tr>
-                                <tr>
-                                    <td colspan="3">কথায়ঃ এক লক্ষ আট হাজার টাকা মাত্র।</td>
-                                    <td colspan="3">কথায়ঃ আটষট্রি হাজার টাক মাত্র।</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>-->
-                    <div class="bank-info my-4">
-                        <h4 class="text-center">
-                            <span style="border-bottom: 2px dotted;"> Bank Account of Bangladesh Agro Feed Ingredients</span>
-                        </h4>
-                        <h4 class="text-center">
-                            <span style="border-bottom: 2px dotted;">Importers and Traders Association</span>
-                        </h4><br>
-                        <div class="row">
-                            <div class="col-4"><strong>Account Title</strong></div>
-                            <div class="col-1"><strong>:</strong></div>
-                            <div class="col-7"><h5>BAFIITA</h5></div>
-                        </div>
-                        <div class="row">
-                            <div class="col-4"><strong>Account No</strong></div>
-                            <div class="col-1"><strong>:</strong></div>
-                            <div class="col-7"><h5>SND: 2706102000862</h5></div>
-                        </div>
-                        <div class="row">
-                            <div class="col-4"><strong>Bank Name</strong></div>
-                            <div class="col-1"><strong>:</strong></div>
-                            <div class="col-7">PUBALI BANK LTD.</div>
-                        </div>
-                        <div class="row">
-                            <div class="col-4"><strong>Branch Name</strong></div>
-                            <div class="col-1"><strong>:</strong></div>
-                            <div class="col-7">Asad Avenue Branch, Mohammadpur, Dhaka-1207</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
     <input type="hidden" id="display-control" value="0">
@@ -584,7 +486,7 @@
                 $(form).on('submit', function(event) {
                     event.preventDefault();
                     var url = $(this).attr('data-action');
-                    
+
                     // Show loading indicator
                     $("#preloader").show();
                     $.ajax({
@@ -595,7 +497,7 @@
                         contentType: false,
                         cache: false,
                         processData: false,
-                        success: function(response) {                            
+                        success: function(response) {
                             $("#preloader").hide();
                             // Show success message using SweetAlert2
                             Swal.fire({
@@ -636,7 +538,7 @@
                                     errorHtml += '<li style="color:red">' + value + '</li>';
                                 });
                             });
-        
+
                             // Display error message using Swal or your preferred method
                             Swal.fire({
                                 icon: 'error',

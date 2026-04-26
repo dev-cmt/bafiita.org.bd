@@ -90,16 +90,16 @@
                                         <h2>{{$row->name}}</h2>
                                         <h2><span>{{$row->infoCompany->companyName ??'null'}}</span></h2>
                                     </div>
-            
+
                                 </div>
-                                
+
                                 <!-- Button trigger modal -->
                                 <div class="d-flex justify-content-center mt-2">
                                     <button type="button" class="member_dettails_btn btn btn-primary text-center" data-toggle="modal" data-target="#exampleModalCenter_{{ $row->id }}">Details</button>
                                 </div>
                                 {{-- <a href="{{route('page.member-details', 1)}}" class="member_dettails_btn btn btn-primary mt-4">Details</a> --}}
-                        
-                                
+
+
 
                             </div>
                         @endforeach
@@ -127,25 +127,25 @@
                                         <div class="col-md-1"><strong>:</strong></div>
                                         <div class="col-md-6">{{$row->memberType->name}}</div>
                                     </div>
-                                    
+
                                     <div class="row" style="border-bottom: 1px solid #959595;">
                                         <div class="col-md-5"><strong>Membership No.</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
                                         <div class="col-md-6">{{$row->member_code}}</div>
                                     </div>
-                                    
+
                                     <div class="row" style="border-bottom: 1px solid #959595;">
                                         <div class="col-md-5"><strong>Name</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
                                         <div class="col-md-6">{{$row->name}}</div>
                                     </div>
-                                    
+
                                     <div class="row" style="border-bottom: 1px solid #959595;">
                                         <div class="col-md-5"><strong>Company Name</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
                                         <div class="col-md-6">{{$row->infoCompany->companyName}}</div>
                                     </div>
-                                    
+
                                     <div class="row" style="border-bottom: 1px solid #959595;">
                                         <div class="col-md-5"><strong>Designation</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
@@ -173,37 +173,37 @@
                                                     Unknown
                                             @endswitch
                                         </div>
-                                        
+
                                     </div>
-                                    
+
                                     <div class="row" style="border-bottom: 1px solid #959595;">
                                         <div class="col-md-5"><strong>Company Address</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
                                         <div class="col-md-6">{{$row->infoCompany->addressOrganization}}</div>
                                     </div>
-                                    
+
                                     <div class="row" style="border-bottom: 1px solid #959595;">
                                         <div class="col-md-5"><strong>Contact No.</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
                                         <div class="col-md-6">{{$row->infoPersonal->memberPhoneNo}}</div>
                                     </div>
-                                    
+
                                     <div class="row" style="border-bottom: 1px solid #959595;">
                                         <div class="col-md-5"><strong>Contact Email</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
                                         <div class="col-md-6">{{$row->infoPersonal->memberEmail}}</div>
                                     </div>
-                                    
+
                                     <div class="row" style="border-bottom: 1px solid #959595;">
                                         <div class="col-md-5"><strong>Membership Start</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
                                         <div class="col-md-6">{{$row->join_date}}</div>
                                     </div>
-                                    
+
                                     <div class="row">
                                         <div class="col-md-5"><strong>Products/Service</strong></div>
                                         <div class="col-md-1"><strong>:</strong></div>
-                                        <div class="col-md-6">N/A</div>
+                                        <div class="col-md-6">Agro Feed Ingredients, Feed Supplement & Feed Additives</div>
                                     </div>
                                 </div>
                                 <div class="col-lg-5 col-sm-12 d-flex align-items-center">

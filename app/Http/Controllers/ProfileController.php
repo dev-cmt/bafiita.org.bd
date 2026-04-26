@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Models\Role;
 use Intervention\Image\Facades\Image;
 use App\Models\Member\InfoPersonal;
@@ -86,7 +89,7 @@ class ProfileController extends Controller
             // $thumbnailpath = public_path('storage/images/profile/'.$filenametostore);
             $img = Image::make($thumbnailpath)->resize(1200, 850, function($constraint) {
                 $constraint->aspectRatio();
-            }); 
+            });
             $img->save($thumbnailpath);
 
             //---Data Save
@@ -132,230 +135,216 @@ class ProfileController extends Controller
     function member_edit($id){
         $user = User::findOrFail($id);
         $infoPersonal = $user->infoPersonal;
-        $infoChildDetails = $user->infoChildDetails;
-        $infoAcademic = $user->infoAcademic;
+        $infoChildDetails = method_exists($user, 'infoChildDetails') ? $user->infoChildDetails : null;
+        $infoAcademic = method_exists($user, 'infoAcademic') ? $user->infoAcademic : null;
         $infoCompany = $user->infoCompany;
-        $infoStudent = $user->infoStudent;
+        $infoStudent = method_exists($user, 'infoStudent') ? $user->infoStudent : null;
         $infoOther = $user->infoOther;
         $infoDocument = $user->infoDocument;
 
         $qualification = MastQualification::where('is_delete', 0)->where('status', 1)->get();
         return view('profile.edit', compact('user','infoPersonal','infoChildDetails','infoAcademic','infoCompany','infoStudent','infoOther','infoDocument', 'qualification'));
     }
+
     function member_update(Request $request, $id){
-        //--User
-        $user = User::findOrFail($id);
+        DB::transaction(function () use ($request, $id) {
+            //--User
+            $user = User::findOrFail($id);
+            $infoAcademicRel = method_exists($user, 'infoAcademic') ? $user->infoAcademic : null;
+            $infoStudentRel = method_exists($user, 'infoStudent') ? $user->infoStudent : null;
 
-        /*__________________/ InfoPersonal \_________________*/
-        if(is_null($user->infoPersonal)){
-            $infoPersonal = new InfoPersonal();
-            $infoPersonal->contact_number = $request->contact_number;
-            $infoPersonal->nid_no = $request->nid_no;
-            $infoPersonal->dob = $request->dob;
-            $infoPersonal->father_name = $request->father_name;
-            $infoPersonal->mother_name = $request->mother_name;
-            $infoPersonal->present_address = $request->present_address;
-            $infoPersonal->parmanent_address = $request->parmanent_address;
-            $infoPersonal->gender = $request->gender;
-            $infoPersonal->blood_group = $request->blood_group;
-            $infoPersonal->marrital_status = $request->marrital_status;
-            $infoPersonal->spouse = $request->spouse;
-            $infoPersonal->spouse_dob = $request->spouse_dob;
-            $infoPersonal->number_child = $request->number_child;
-            $infoPersonal->em_name = $request->em_name;
-            $infoPersonal->em_phone = $request->em_phone;
-            $infoPersonal->em_rleation = $request->em_rleation;
-            $infoPersonal->status = 1;
-            $infoPersonal->member_id = $user->id;
-            $infoPersonal->save();
-        }else{ 
-            $infoPersonal = $user->infoPersonal;
-            $infoPersonal->contact_number = $request->contact_number;
-            $infoPersonal->nid_no = $request->nid_no;
-            $infoPersonal->dob = $request->dob;
-            $infoPersonal->father_name = $request->father_name;
-            $infoPersonal->mother_name = $request->mother_name;
-            $infoPersonal->present_address = $request->present_address;
-            $infoPersonal->parmanent_address = $request->parmanent_address;
-            $infoPersonal->gender = $request->gender;
-            $infoPersonal->blood_group = $request->blood_group;
-            $infoPersonal->marrital_status = $request->marrital_status;
-            $infoPersonal->spouse = $request->spouse;
-            $infoPersonal->spouse_dob = $request->spouse_dob;
-            $infoPersonal->number_child = $request->number_child;
-            $infoPersonal->em_name = $request->em_name;
-            $infoPersonal->em_phone = $request->em_phone;
-            $infoPersonal->em_rleation = $request->em_rleation;
-            $infoPersonal->save();
-        }
-        
-        /*______________________/ InfoAcademic \___________________*/
-        if(is_null($user->infoAcademic || !is_null($request->institute))){
-            $validated=$request -> validate([
-                'mast_qualification_id'=> 'required',
+            $infoPersonal = $user->infoPersonal ?? new InfoPersonal();
+            $this->fillModelSafely($infoPersonal, [
+                'memebrNID' => $this->requestValue($request, ['memebrNID', 'nid_no']),
+                'memebrDOB' => $this->requestValue($request, ['memebrDOB', 'dob']),
+                'memebrFatherName' => $this->requestValue($request, ['memebrFatherName', 'father_name']),
+                'memebrMotherName' => $this->requestValue($request, ['memebrMotherName', 'mother_name']),
+                'memebrGender' => $this->requestValue($request, ['memebrGender', 'gender']),
+                'memebrBloodGroup' => $this->requestValue($request, ['memebrBloodGroup', 'blood_group']),
+                'present_address' => $request->present_address,
+                'parmanent_address' => $request->parmanent_address,
+                'marrital_status' => $request->marrital_status,
+                'memebrLifePartner' => $this->requestValue($request, ['memebrLifePartner', 'spouse']),
+                'spouse_dob' => $request->spouse_dob,
+                'number_child' => $request->number_child,
+                'em_name' => $request->em_name,
+                'em_phone' => $request->em_phone,
+                'em_rleation' => $request->em_rleation,
+                'memberPhoneNo' => $this->requestValue($request, ['memberPhoneNo', 'contact_number', 'phone_number']),
+                'memberEmail' => $user->email,
+                'status' => 1,
+                'member_id' => $user->id,
             ]);
-            
-            $infoAcademic->institute = $request->institute;
-            $infoAcademic->mast_qualification_id = $request->mast_qualification_id;
-            $infoAcademic->subject = $request->subject;
-            $infoAcademic->passing_year = $request->passing_year;
-            $infoAcademic->other_qualification = $request->other_qualification;
-            $infoAcademic = new InfoAcademic();
-            $infoAcademic->status = 1;
-            $infoAcademic->member_id = $user->id;
-            $infoAcademic->save();
-        }elseif (!is_null($user->infoAcademic)) { 
-            $infoAcademic = $user->infoAcademic;
-            $infoAcademic->institute = $request->institute;
-            $infoAcademic->mast_qualification_id = $request->mast_qualification_id;
-            $infoAcademic->subject = $request->subject;
-            $infoAcademic->passing_year = $request->passing_year;
-            $infoAcademic->other_qualification = $request->other_qualification;
-            $infoAcademic->save();
-        }
-        
-        /*______________________/ InfoCompany \___________________*/
-        if(!is_null($request->company_name) && is_null($request->student_institute) && is_null($user->infoCompany)){
-            $infoCompany = new InfoCompany();
-            $infoCompany->company_name = $request->company_name;
-            $infoCompany->company_email = $request->company_email;
-            $infoCompany->company_phone = $request->company_phone;
-            $infoCompany->designation = $request->designation;
-            $infoCompany->address = $request->address;
-            $infoCompany->web_url = $request->web_url;
-            $infoCompany->status = 1;
-            $infoCompany->member_id = $user->id;
-            $infoCompany->save();
-        }elseif (!is_null($user->infoCompany)) { 
-            $infoCompany = $user->infoCompany;
-            $infoCompany->company_name = $request->company_name;
-            $infoCompany->company_email = $request->company_email;
-            $infoCompany->company_phone = $request->company_phone;
-            $infoCompany->designation = $request->designation;
-            $infoCompany->address = $request->address;
-            $infoCompany->web_url = $request->web_url;
-            $infoCompany->save();
-        }
-        
+            $infoPersonal->save();
 
-        /*______________________/ InfoStudent \___________________*/
-        if(!is_null($request->student_institute) && is_null($request->company_name) && is_null($user->infoStudent)){
-            $infoStudent = new InfoStudent();
-             $infoStudent->student_institute = $request->student_institute;
-            $infoStudent->semester = $request->semester;
-            $infoStudent->head_faculty_name = $request->head_faculty_name;
-            $infoStudent->head_faculty_number = $request->head_faculty_number;
-            $infoStudent->status = 1;
-            $infoStudent->member_id = $user->id;
-            $infoStudent->save();
-        }elseif (!is_null($user->infoStudent)) { 
-            $infoStudent = $user->infoStudent;
-            $infoStudent->student_institute = $request->student_institute;
-            $infoStudent->semester = $request->semester;
-            $infoStudent->head_faculty_name = $request->head_faculty_name;
-            $infoStudent->head_faculty_number = $request->head_faculty_number;
-            $infoStudent->save();
-        }
-        
+            if (class_exists('App\\Models\\Member\\InfoAcademic')) {
+                $institute = $this->requestValue($request, ['institute']);
+                if (!is_null($infoAcademicRel) || !is_null($institute)) {
+                    if (is_null($infoAcademicRel)) {
+                        $request->validate([
+                            'mast_qualification_id' => 'required',
+                        ]);
+                    }
 
-        /*______________________/ InfoOther \___________________*/
-        if(is_null($user->infoOther)){
-            $infoOther = new InfoOther();
-            $infoOther->about_me = $request->about_me;
-            $infoOther->nick_name = $request->nick_name;
-            $infoOther->phone_number = $request->phone_number;
-            $infoOther->cover_photo = $request->cover_photo;
-            $infoOther->favorite = $request->favorite;
-            $infoOther->facebook_url = $request->facebook_url;
-            $infoOther->youtube_url = $request->youtube_url;
-            $infoOther->instagram_url = $request->instagram_url;
-            $infoOther->twitter_url = $request->twitter_url;
-            $infoOther->linkedin_url = $request->linkedin_url;
-            $infoOther->whatsapp_url = $request->whatsapp_url;
-            $infoOther->telegram_url = $request->telegram_url;
-            $infoOther->snapchat_url = $request->snapchat_url;
-            $infoOther->tiktok_url = $request->tiktok_url;
-            $infoOther->wechat_url = $request->wechat_url;
-            $infoOther->discord_url = $request->discord_url;
-            $infoOther->status = 1;
-            $infoOther->member_id = $user->id;
-            $infoOther->save();
-        }else{ 
-            $infoOther = $user->infoOther;
-            $infoOther->about_me = $request->about_me;
-            $infoOther->nick_name = $request->nick_name;
-            $infoOther->phone_number = $request->phone_number;
-            $infoOther->cover_photo = $request->cover_photo;
-            $infoOther->favorite = $request->favorite;
-            $infoOther->facebook_url = $request->facebook_url;
-            $infoOther->youtube_url = $request->youtube_url;
-            $infoOther->instagram_url = $request->instagram_url;
-            $infoOther->twitter_url = $request->twitter_url;
-            $infoOther->linkedin_url = $request->linkedin_url;
-            $infoOther->whatsapp_url = $request->whatsapp_url;
-            $infoOther->telegram_url = $request->telegram_url;
-            $infoOther->snapchat_url = $request->snapchat_url;
-            $infoOther->tiktok_url = $request->tiktok_url;
-            $infoOther->wechat_url = $request->wechat_url;
-            $infoOther->discord_url = $request->discord_url;
-            $infoOther->save();
-        }
-        /*______________________/ InfoDocument \___________________*/
-        $userId = $user->id;
-        function uploadFile($request, $fieldName, $subfolder, $userId, $oldFilePath = null) {
-            if ($request->hasFile($fieldName)) {
-                if ($oldFilePath && File::exists($oldFilePath)) {
-                    File::delete($oldFilePath);
-                }
-
-                $uploadedFile = $request->file($fieldName);
-                $extension = $uploadedFile->getClientOriginalExtension();
-                $filenameToStore = strtoupper($fieldName) . '_' . time() . '.' . $extension;
-
-                $folderPath = public_path("document/member/{$userId}/{$subfolder}");
-                
-                if (!File::exists($folderPath)) {
-                    File::makeDirectory($folderPath, 0777, true);
-                }
-
-                $newFilePath = "{$folderPath}/{$filenameToStore}";
-                $uploadedFile->move($folderPath, $filenameToStore);
-
-                return $newFilePath;
-            } elseif ($oldFilePath) {
-                if (File::exists($oldFilePath)) {
-                    File::delete($oldFilePath);
+                    $infoAcademic = $infoAcademicRel ?? new InfoAcademic();
+                    $this->fillModelSafely($infoAcademic, [
+                        'institute' => $institute,
+                        'mast_qualification_id' => $this->requestValue($request, ['mast_qualification_id']),
+                        'subject' => $this->requestValue($request, ['subject']),
+                        'passing_year' => $this->requestValue($request, ['passing_year']),
+                        'other_qualification' => $this->requestValue($request, ['other_qualification']),
+                        'status' => 1,
+                        'member_id' => $user->id,
+                    ]);
+                    $infoAcademic->save();
                 }
             }
 
-            return $oldFilePath;
-        }
+            $companyName = $this->requestValue($request, ['companyName', 'company_name']);
+            $studentInstitute = $this->requestValue($request, ['student_institute']);
+            if ((!is_null($companyName) && is_null($studentInstitute)) || !is_null($user->infoCompany)) {
+                $infoCompany = $user->infoCompany ?? new InfoCompany();
+                $this->fillModelSafely($infoCompany, [
+                    'companyName' => $companyName,
+                    'contactCompanyEmail' => $this->requestValue($request, ['contactCompanyEmail', 'company_email']),
+                    'contactCompanyNumber' => $this->requestValue($request, ['contactCompanyNumber', 'company_phone']),
+                    'addressOrganization' => $this->requestValue($request, ['addressOrganization', 'address']),
+                    'designation' => $this->requestValue($request, ['designation']),
+                    'web_url' => $this->requestValue($request, ['web_url']),
+                    'status' => 1,
+                    'member_id' => $user->id,
+                ]);
+                $infoCompany->save();
+            }
 
-        
-        $infoDocument = $user->infoDocument;
-        if ($request->hasFile('trade_licence')) {
-            $infoDocument->trade_licence = uploadFile($request, 'trade_licence', 'trade', $userId, $infoDocument->trade_licence);
-        } elseif ($request->hasFile('tin_certificate')) {
-            $infoDocument->tin_certificate = uploadFile($request, 'tin_certificate', 'tin', $userId, $infoDocument->tin_certificate);
-        } elseif ($request->hasFile('nid_photo_copy')) {
-            $infoDocument->nid_photo_copy = uploadFile($request, 'nid_photo_copy', 'nid', $userId, $infoDocument->nid_photo_copy);
-        } elseif ($request->hasFile('passport_photo')) {
-            $infoDocument->passport_photo = uploadFile($request, 'passport_photo', 'passport', $userId, $infoDocument->passport_photo);
-        } elseif ($request->hasFile('edu_certificate')) {
-            $infoDocument->edu_certificate = uploadFile($request, 'edu_certificate', 'edu', $userId, $infoDocument->edu_certificate);
-        } elseif ($request->hasFile('experience_certificate')) {
-            $infoDocument->experience_certificate = uploadFile($request, 'experience_certificate', 'experience', $userId, $infoDocument->experience_certificate);
-        } elseif ($request->hasFile('stu_id_copy')) {
-            $infoDocument->stu_id_copy = uploadFile($request, 'stu_id_copy', 'stu', $userId, $infoDocument->stu_id_copy);
-        } elseif ($request->hasFile('recoment_letter')) {
-            $infoDocument->recoment_letter = uploadFile($request, 'recoment_letter', 'recommend', $userId, $infoDocument->recoment_letter);
-        }
+            if (class_exists('App\\Models\\Member\\InfoStudent')) {
+                if ((!is_null($studentInstitute) && is_null($companyName) && is_null($infoStudentRel)) || !is_null($infoStudentRel)) {
+                    $infoStudent = $infoStudentRel ?? new InfoStudent();
+                    $this->fillModelSafely($infoStudent, [
+                        'student_institute' => $studentInstitute,
+                        'semester' => $this->requestValue($request, ['semester']),
+                        'head_faculty_name' => $this->requestValue($request, ['head_faculty_name']),
+                        'head_faculty_number' => $this->requestValue($request, ['head_faculty_number']),
+                        'status' => 1,
+                        'member_id' => $user->id,
+                    ]);
+                    $infoStudent->save();
+                }
+            }
 
-        $infoDocument->status = 1;
-        $infoDocument->member_id = $userId;
-        $infoDocument->save();
+            $infoOther = $user->infoOther ?? new InfoOther();
+            $this->fillModelSafely($infoOther, [
+                'about_me' => $this->requestValue($request, ['about_me']),
+                'nick_name' => $this->requestValue($request, ['nick_name']),
+                'phone_number' => $this->requestValue($request, ['phone_number', 'memberPhoneNo', 'contact_number']),
+                'cover_photo' => $this->requestValue($request, ['cover_photo']),
+                'favorite' => $this->requestValue($request, ['favorite']),
+                'facebook_url' => $this->requestValue($request, ['facebook_url']),
+                'youtube_url' => $this->requestValue($request, ['youtube_url']),
+                'instagram_url' => $this->requestValue($request, ['instagram_url']),
+                'twitter_url' => $this->requestValue($request, ['twitter_url']),
+                'linkedin_url' => $this->requestValue($request, ['linkedin_url']),
+                'whatsapp_url' => $this->requestValue($request, ['whatsapp_url']),
+                'telegram_url' => $this->requestValue($request, ['telegram_url']),
+                'snapchat_url' => $this->requestValue($request, ['snapchat_url']),
+                'tiktok_url' => $this->requestValue($request, ['tiktok_url']),
+                'wechat_url' => $this->requestValue($request, ['wechat_url']),
+                'discord_url' => $this->requestValue($request, ['discord_url']),
+                'status' => 1,
+                'member_id' => $user->id,
+            ]);
+            $infoOther->save();
+
+            $userId = $user->id;
+            $infoDocument = $user->infoDocument ?? new InfoDocument();
+
+            $this->setUploadedDocument($infoDocument, $request, 'trade_licence', ['trade_licence', 'fileTradeLicense'], 'trade', $userId);
+            $this->setUploadedDocument($infoDocument, $request, 'tin_certificate', ['tin_certificate', 'fileTaxCertificate'], 'tin', $userId);
+            $this->setUploadedDocument($infoDocument, $request, 'nid_photo_copy', ['nid_photo_copy', 'fileMemberNID'], 'nid', $userId);
+            $this->setUploadedDocument($infoDocument, $request, 'passport_photo', ['passport_photo', 'fileApplicantPhoto'], 'passport', $userId);
+            $this->setUploadedDocument($infoDocument, $request, 'edu_certificate', ['edu_certificate', 'fileEducationCertificate'], 'edu', $userId);
+            $this->setUploadedDocument($infoDocument, $request, 'experience_certificate', ['experience_certificate'], 'experience', $userId);
+            $this->setUploadedDocument($infoDocument, $request, 'stu_id_copy', ['stu_id_copy'], 'stu', $userId);
+            $this->setUploadedDocument($infoDocument, $request, 'recoment_letter', ['recoment_letter'], 'recommend', $userId);
+
+            $this->fillModelSafely($infoDocument, [
+                'status' => 1,
+                'member_id' => $userId,
+            ]);
+            $infoDocument->save();
+
+        });
 
         $notification = array('messege' => 'information_edit successfully!', 'alert-type' => 'update');
         return redirect()->back()->with($notification);
+    }
+
+    private function uploadMemberDocument(Request $request, $fieldName, $subfolder, $userId, $oldFilePath = null)
+    {
+        if (!$request->hasFile($fieldName)) {
+            return $oldFilePath;
+        }
+
+        if ($oldFilePath && File::exists($oldFilePath)) {
+            File::delete($oldFilePath);
+        }
+
+        $uploadedFile = $request->file($fieldName);
+        $extension = $uploadedFile->getClientOriginalExtension();
+        $filenameToStore = strtoupper($fieldName) . '_' . time() . '_' . uniqid() . '.' . $extension;
+
+        $folderPath = public_path("document/member/{$userId}/{$subfolder}");
+
+        if (!File::exists($folderPath)) {
+            File::makeDirectory($folderPath, 0777, true);
+        }
+
+        $uploadedFile->move($folderPath, $filenameToStore);
+
+        return "{$folderPath}/{$filenameToStore}";
+    }
+
+    private function fillModelSafely(Model $model, array $values)
+    {
+        $fillable = array_flip($model->getFillable());
+
+        foreach ($values as $column => $value) {
+            if (isset($fillable[$column]) && Schema::hasColumn($model->getTable(), $column)) {
+                $model->{$column} = $value;
+            }
+        }
+    }
+
+    private function requestValue(Request $request, array $keys)
+    {
+        foreach ($keys as $key) {
+            if ($request->exists($key)) {
+                return $request->input($key);
+            }
+        }
+
+        return null;
+    }
+
+    private function setUploadedDocument(InfoDocument $infoDocument, Request $request, $requestField, array $candidateColumns, $subfolder, $userId)
+    {
+        if (!$request->hasFile($requestField)) {
+            return;
+        }
+
+        $targetColumn = null;
+        foreach ($candidateColumns as $column) {
+            if (Schema::hasColumn($infoDocument->getTable(), $column)) {
+                $targetColumn = $column;
+                break;
+            }
+        }
+
+        if (is_null($targetColumn)) {
+            return;
+        }
+
+        $oldFilePath = $infoDocument->{$targetColumn} ?? null;
+        $infoDocument->{$targetColumn} = $this->uploadMemberDocument($request, $requestField, $subfolder, $userId, $oldFilePath);
     }
 }

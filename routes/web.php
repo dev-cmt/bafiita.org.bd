@@ -69,6 +69,7 @@ Route::post('contact-us/store', [ContactController::class,'contactStore'])->name
 Route::get('pages/terms-condition', [FrontViewController::class, 'termsCondition'])->name('page.terms-condition');
 Route::get('pages/privacy-policy', [FrontViewController::class,'privacyPolicy'])->name('page.privacy-policy');
 
+//___________________________________// END \\______________________________________________//
 
 
 /**______________________________________________________________________________________________
@@ -79,10 +80,11 @@ Route::middleware([ 'auth:sanctum','verified','member', config('jetstream.auth_s
     Route::get('dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::get('pages/member-all', [AdminController::class, 'member'])->name('page.member-all');
     Route::get('pages/member-search', [AdminController::class,'memberSearch'])->name('page.member-search');
-    
+
     Route::resource('users', UserController::class);
     Route::resource('roles', RoleController::class);
 });
+
 
 /* Apply Membership */
 Route::get('/member-register/create', [MemberController::class,'create'])->name('member_register.create');
@@ -90,7 +92,7 @@ Route::post('/member-register/store', [MemberController::class,'store'])->name('
 Route::get('/member-renew/create', [MemberController::class,'renew'])->name('member_renew.create');
 Route::post('/member-renew/store', [MemberController::class,'renewStore'])->name('member_renew.store');
 Route::post('/member/find', [MemberController::class, 'findMember'])->name('member.find');
-
+Route::get('/member-requirement', [MemberController::class,'memberRequirement'])->name('member_requirement');
 
 /* Payment check */
 Route::group(['middleware' => ['verified']], function () {
@@ -143,7 +145,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('download/member-documents/{id}/experience_certificate', [MemberController::class, 'downloadExperienceCertificate'])->name('document-experience-certificate.download');
     Route::get('download/member-documents/{id}/stu_id_copy', [MemberController::class, 'downloadStuIdCopy'])->name('document-stu-id-copy.download');
     Route::get('download/member-documents/{id}/recoment_letter', [MemberController::class, 'downloadRecomentLetter'])->name('document-recoment-letter.download');
-    
+
     //-- MASTER SETTING =>> Member
     Route::get('master/member-type/index',[MemberTypeController::class,'index'])->name('member-type.index');
     Route::post('master/member-type/store', [MemberTypeController::class, 'store'])->name('member-type.store');
@@ -159,7 +161,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::post('master/member-qualification/store', [QualificationController::class, 'store'])->name('member-qualification.store');
     Route::get('master/member-qualification/edit', [QualificationController::class, 'edit'])->name('member-qualification.edit');
     Route::get('master/member-qualification/delete', [QualificationController::class, 'delete'])->name('member-qualification.delete');
-    
+
     /**______________________________________________________________________________________________
      * TRANSACTION => MENU
      * ______________________________________________________________________________________________
@@ -179,7 +181,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::PATCH('transaction-event/{id}/approve', [TransactionController::class, 'approveEventApproved'])->name('transaction-event.approve');
     Route::PATCH('transaction-event/{id}/cancel', [TransactionController::class, 'approveEventCancel'])->name('transaction-event.cancel');
     Route::get('transaction-event/{id}/details', [TransactionController::class, 'approveEventDetails'])->name('transaction-event.details');
-    
+
     //-- TRANSACTION => ANNUAL REGISTATION
     Route::get('transaction-annual/index', [TransactionController::class,'indexAnnualFees'])->name('transaction-annual.index');
     Route::get('transaction-annual/create', [TransactionController::class,'createAnnualFees'])->name('transaction-annual.create');
@@ -188,7 +190,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::PATCH('transaction-annual/{id}/approve', [TransactionController::class, 'approveAnnualFeesApproved'])->name('transaction-annual.approve');
     Route::PATCH('transaction-annual/{id}/cancel', [TransactionController::class, 'approveAnnualFeesCancel'])->name('transaction-annual.cancel');
     Route::get('transaction-annual/{id}/details', [TransactionController::class, 'approveAnnualFeesDetails'])->name('transaction-annual.details');
-    
+
     //-- MASTER SETTING =>> PAYMENT NUMBER
     Route::get('master/transaction-payment/number/index',[TransactionController::class,'indexPaymentNumber'])->name('transaction-payment-number.index');
     Route::post('master/transaction-payment/number/store',[TransactionController::class,'storePaymentNumber'])->name('transaction-payment-number.store');
@@ -234,7 +236,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::POST('past-committee/store', [PastCommitteeController::class,'store'])->name('past-committee.store');
     Route::get('past-committee/edit', [PastCommitteeController::class,'edit'])->name('past-committee.edit');
     Route::get('past-committee/delete', [PastCommitteeController::class,'delete'])->name('past-committee.delete');
-    
+
     Route::get('past-committee-memebr/{id}/index', [PastCommitteeController::class,'pastMemberIndex'])->name('past-committee-member.index');
     Route::POST('past-committee-memebr/store', [PastCommitteeController::class,'pastMemberStore'])->name('past-committee-member.store');
     Route::get('past-committee-memebr/edit', [PastCommitteeController::class,'pastMemberEdit'])->name('past-committee-member.edit');
@@ -245,7 +247,7 @@ Route::group(['middleware' => ['auth']], function(){
     Route::get('renew-setting/index', [PastCommitteeController::class,'renewSettingIndex'])->name('renew-setting.index');
     Route::POST('renew-setting/store', [PastCommitteeController::class,'renewSettingStore'])->name('renew-setting.store');
 
-    
+
 });
 
 

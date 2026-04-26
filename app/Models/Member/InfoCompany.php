@@ -13,7 +13,7 @@ class InfoCompany extends Model
         'addressOrganization',
         'typeOwnership',
         'typeBusiness',
-        
+
         'tradeLicenseNo',
         'tradeLicenseDate',
         'eTinNo',
@@ -24,14 +24,16 @@ class InfoCompany extends Model
         'ircCertificateDate',
         'rjscIncorporationNo',
         'rjscIncorporationDate',
-                    
+
         'poultryDairyFisheries',
         'tradingBrandOthers',
-        
+
         'contactCompanyName',
         'contactCompanyAddress',
         'contactCompanyNumber',
         'contactCompanyEmail',
+        'designation',
+        'web_url',
 
         'status',
         'member_id',

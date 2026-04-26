@@ -69,7 +69,7 @@ class MemberController extends Controller
     {
         DB::beginTransaction();
         try {
-            //----Validation Check 
+            //----Validation Check
             $validator = Validator::make($request->all(), [
                 'member_type_id' => 'required',
                 'memebrName' => 'required',
@@ -86,7 +86,7 @@ class MemberController extends Controller
                 // 'fileTradeLicense.max' => 'Trade licence must not be greater than 10MB.',
 
             ]);
-            
+
             if ($validator->fails()) {
                 return response()->json(['errors' => $validator->errors()], 422);
             }
@@ -119,14 +119,14 @@ class MemberController extends Controller
                 'memberEmail'=> $request->memberEmail,
 
                 'qualificationName'=> $request->qualificationName,
-                
+
                 'nomineeName'=> $request->nomineeName,
                 'nomineeNID'=> $request->nomineeNID,
                 'nomineeFather'=> $request->nomineeFather,
                 'nomineeMother'=> $request->nomineeMother,
                 'nomineeRelation'=> $request->nomineeRelation,
                 'nomineeDesignation'=> $request->nomineeDesignation,
-                
+
                 'kOneCompanyName'=> $request->kOneCompanyName,
                 'kOneMemberName'=> $request->kOneMemberName,
                 'kOneMembershipNo'=> $request->kOneMembershipNo,
@@ -134,20 +134,20 @@ class MemberController extends Controller
                 'kTwoCompanyName'=> $request->kTwoCompanyName,
                 'kTwoMemberName'=> $request->kTwoMemberName,
                 'kTwoMembershipNo'=> $request->kTwoMembershipNo,
-                
+
                 'description'=> $request->description,
                 'status'=> 1,
                 'member_id'=> $userId,
             ]);
             $infoPersonal->save();
-            
+
             /*______________________/ InfoCompany \___________________*/
             $infoCompany =new InfoCompany([
                 'companyName'=> $request->companyName,
                 'addressOrganization'=> $request->addressOrganization,
                 'typeOwnership'=> $request->typeOwnership,
                 'typeBusiness'=> $request->typeBusiness,
-    
+
                 'tradeLicenseNo'=> $request->tradeLicenseNo,
                 'tradeLicenseDate'=> $request->tradeLicenseDate,
                 'eTinNo'=> $request->eTinNo,
@@ -158,10 +158,10 @@ class MemberController extends Controller
                 'ircCertificateDate'=> $request->ircCertificateDate,
                 'rjscIncorporationNo'=> $request->rjscIncorporationNo,
                 'rjscIncorporationDate'=> $request->rjscIncorporationDate,
-                
+
                 'poultryDairyFisheries'=> $request->poultryDairyFisheries,
                 'tradingBrandOthers'=> $request->tradingBrandOthers,
-    
+
                 'contactCompanyName'=> $request->contactCompanyName,
                 'contactCompanyAddress'=> $request->contactCompanyAddress,
                 'contactCompanyNumber'=> $request->contactCompanyNumber,
@@ -171,7 +171,7 @@ class MemberController extends Controller
                 'member_id' => $userId,
             ]);
             $infoCompany->save();
-            
+
             /*______________________/ InfoOther \___________________*/
             $infoOther = new InfoOther([
                 'status' => 1,
@@ -353,7 +353,7 @@ class MemberController extends Controller
     public function renewStore(Request $request)
     {
         $userId = $request->member_id;
-        
+
         // Validate the request
         $request->validate([
             'bankBranceName' => 'required|string|max:255',
@@ -411,7 +411,7 @@ class MemberController extends Controller
             'member_id' => $userId,
         ]);
         $infoBank->save();
-        
+
         // Save transaction
         $transaction = new Transaction();
         $transaction->amount = $request->totalAmount;
@@ -421,7 +421,7 @@ class MemberController extends Controller
         $transaction->status = 1;
         $transaction->user_id = $userId;
         $transaction->save();
-        
+
         // Save payment details
         $paymentDetails = new PaymentDetails();
         $paymentDetails->payment_date = now()->format('Y-m-d');
@@ -454,6 +454,13 @@ class MemberController extends Controller
     }
 
 
+    public function memberRequirement()
+    {
+        $memberType = MemberType::where('is_delete', 0)->where('status', 1)->get();
+        return view('frontend.pages.member_requirement', compact('memberType'));
+    }
+
+
     /*__________________________________________________________________________________ */
     /*__________________________________________________________________________________ */
     public function approveIndex($id){
@@ -472,14 +479,14 @@ class MemberController extends Controller
         $user->approve_by = Auth::user()->id;
         $user->save();
         $user->assignRole('Member');
-        
-        if($user->status == 1){
-            $mailData =[
-                'title' => 'Now Your Are Member Of BAFIITA',
-                'body' => 'Thanks For Join Us',
-            ];
-            Mail::to($user->email)->send(new MemberApproved($mailData));
-        }
+
+        // if($user->status == 1){
+        //     $mailData =[
+        //         'title' => 'Now Your Are Member Of BAFIITA',
+        //         'body' => 'Thanks For Join Us',
+        //     ];
+        //     Mail::to($user->email)->send(new MemberApproved($mailData));
+        // }
 
         $notification=array('messege'=>'Approve successfully!','alert-type'=>'success');
         return redirect()->back()->with($notification);
@@ -567,13 +574,13 @@ class MemberController extends Controller
     {
         try {
             $data = InfoDocument::findOrFail($id);
-            $filePath = public_path($data->trade_licence);
-            
-            if (!File::exists($filePath)) {
+            $filePath = $this->resolveDocumentPath($data, ['trade_licence', 'fileTradeLicense']);
+
+            if ($filePath) {
                 return Response::download($filePath);
-            }else {
-                return abort(404, 'File not found.');
             }
+
+            return abort(404, 'File not found.');
         } catch (\Exception $e) {
             return abort(500, 'An error occurred.');
         }
@@ -582,9 +589,9 @@ class MemberController extends Controller
     {
         try {
             $data = InfoDocument::findOrFail($id);
-            $filePath = public_path($data->tin_certificate);
-            
-            if (file_exists($filePath)) {
+            $filePath = $this->resolveDocumentPath($data, ['tin_certificate', 'fileTaxCertificate']);
+
+            if ($filePath) {
                 return Response::download($filePath);
             } else {
                 return abort(404, 'File not found.');
@@ -597,9 +604,9 @@ class MemberController extends Controller
     {
         try {
             $data = InfoDocument::findOrFail($id);
-            $filePath = public_path($data->nid_photo_copy);
-            
-            if (file_exists($filePath)) {
+            $filePath = $this->resolveDocumentPath($data, ['nid_photo_copy', 'fileMemberNID']);
+
+            if ($filePath) {
                 return Response::download($filePath);
             } else {
                 return abort(404, 'File not found.');
@@ -612,9 +619,9 @@ class MemberController extends Controller
     {
         try {
             $data = InfoDocument::findOrFail($id);
-            $filePath = public_path($data->passport_photo);
-            
-            if (file_exists($filePath)) {
+            $filePath = $this->resolveDocumentPath($data, ['passport_photo', 'fileApplicantPhoto']);
+
+            if ($filePath) {
                 return Response::download($filePath);
             } else {
                 return abort(404, 'File not found.');
@@ -627,9 +634,9 @@ class MemberController extends Controller
     {
         try {
             $data = InfoDocument::findOrFail($id);
-            $filePath = public_path($data->edu_certificate);
-            
-            if (file_exists($filePath)) {
+            $filePath = $this->resolveDocumentPath($data, ['edu_certificate', 'fileEducationCertificate']);
+
+            if ($filePath) {
                 return Response::download($filePath);
             } else {
                 return abort(404, 'File not found.');
@@ -642,9 +649,9 @@ class MemberController extends Controller
     {
         try {
             $data = InfoDocument::findOrFail($id);
-            $filePath = public_path($data->experience_certificate);
-            
-            if (file_exists($filePath)) {
+            $filePath = $this->resolveDocumentPath($data, ['experience_certificate']);
+
+            if ($filePath) {
                 return Response::download($filePath);
             } else {
                 return abort(404, 'File not found.');
@@ -657,9 +664,9 @@ class MemberController extends Controller
     {
         try {
             $data = InfoDocument::findOrFail($id);
-            $filePath = public_path($data->stu_id_copy);
-            
-            if (file_exists($filePath)) {
+            $filePath = $this->resolveDocumentPath($data, ['stu_id_copy']);
+
+            if ($filePath) {
                 return response()->download($filePath);
             } else {
                 return abort(404, 'File not found.');
@@ -673,9 +680,9 @@ class MemberController extends Controller
     {
         try {
             $data = InfoDocument::findOrFail($id);
-            $filePath = public_path($data->recoment_letter);
-            
-            if (file_exists($filePath)) {
+            $filePath = $this->resolveDocumentPath($data, ['recoment_letter']);
+
+            if ($filePath) {
                 return Response::download($filePath);
             } else {
                 return abort(404, 'File not found.');
@@ -684,5 +691,32 @@ class MemberController extends Controller
             return abort(500, 'An error occurred.');
         }
     }
-    
+
+    private function resolveDocumentPath(InfoDocument $data, array $columns)
+    {
+        foreach ($columns as $column) {
+            $value = $data->{$column} ?? null;
+
+            if (empty($value)) {
+                continue;
+            }
+
+            if (File::exists($value)) {
+                return $value;
+            }
+
+            $publicRelative = public_path(ltrim($value, '/\\'));
+            if (File::exists($publicRelative)) {
+                return $publicRelative;
+            }
+
+            $baseRelative = base_path(ltrim($value, '/\\'));
+            if (File::exists($baseRelative)) {
+                return $baseRelative;
+            }
+        }
+
+        return null;
+    }
+
 }
