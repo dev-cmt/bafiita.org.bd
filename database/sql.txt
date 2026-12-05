@@ -1,0 +1,12 @@
+ALTER TABLE `info_companies`
+  ADD COLUMN IF NOT EXISTS `warehouseAddress` VARCHAR(255) NULL AFTER `addressOrganization`,
+  ADD COLUMN IF NOT EXISTS `dlsLicenseNo` VARCHAR(255) NULL AFTER `vatRegistrationDate`,
+  ADD COLUMN IF NOT EXISTS `dlsLicenseDate` DATE NULL AFTER `dlsLicenseNo`,
+  ADD COLUMN IF NOT EXISTS `partnershipDetails` VARCHAR(255) NULL AFTER `rjscIncorporationDate`,
+  ADD COLUMN IF NOT EXISTS `multinationalDetails` VARCHAR(255) NULL AFTER `partnershipDetails`,
+  ADD COLUMN IF NOT EXISTS `importedCompanies` LONGTEXT NULL AFTER `multinationalDetails`,
+  ADD COLUMN IF NOT EXISTS `majorBusinessActivity` VARCHAR(255) NULL AFTER `tradingBrandOthers`;
+
+ALTER TABLE `info_documents`
+  ADD COLUMN IF NOT EXISTS `fileDlsLicense` VARCHAR(255) NULL AFTER `fileVatRegistration`,
+  ADD COLUMN IF NOT EXISTS `fileFormXiiX` VARCHAR(255) NULL AFTER `fileArticlesCopy`;

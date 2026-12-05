@@ -89,6 +89,8 @@ Route::middleware([ 'auth:sanctum','verified','member', config('jetstream.auth_s
 /* Apply Membership */
 Route::get('/member-register/create', [MemberController::class,'create'])->name('member_register.create');
 Route::post('/member-register/store', [MemberController::class,'store'])->name('member_register.store');
+Route::get('/member-register/thanks/{id}', [MemberController::class,'thanks'])->name('member_register.thanks')->middleware('signed');
+Route::get('/member-register/download/{id}', [MemberController::class,'downloadPublicApplication'])->name('member_register.download')->middleware('signed');
 Route::get('/member-renew/create', [MemberController::class,'renew'])->name('member_renew.create');
 Route::post('/member-renew/store', [MemberController::class,'renewStore'])->name('member_renew.store');
 Route::post('/member/find', [MemberController::class, 'findMember'])->name('member.find');

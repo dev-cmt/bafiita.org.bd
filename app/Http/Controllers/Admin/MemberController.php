@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\URL;
 use App\Models\Member\InfoPersonal;
 use App\Models\Member\InfoCompany;
 use App\Models\Member\InfoDocument;
@@ -73,18 +75,17 @@ class MemberController extends Controller
             $validator = Validator::make($request->all(), [
                 'member_type_id' => 'required',
                 'memebrName' => 'required',
-                'memberEmail' => 'required|unique:users,email|max:255',
+                'memberEmail' => 'required|email|unique:users,email|max:255',
 
                 //'fileCompanyLogo' => 'required|mimes:jpg,png,jpeg,gif,svg|image|max:10240',
                 'fileApplicantPhoto' => 'required|mimes:jpg,png,jpeg,gif,svg|image|max:10240',
             ], [
-                'member_type_id.required' => 'The Member Type is required.',
-                //'fileCompanyLogo.required' => 'কোম্পানী প্রতীক আবশ্যক',
-                'fileApplicantPhoto.required' => 'আবেদনকারীর পাসপোর্ট সাইজের ছবি আবশ্যক!',
-                //'fileEducationCertificate.required' => 'The Education Certificate field is required.',
-                // 'fileEducationCertificate.mimes' => 'The :attribute must be a valid image file.',
-                // 'fileTradeLicense.max' => 'Trade licence must not be greater than 10MB.',
-
+                'member_type_id.required' => 'Type of Membership Applied for is required.',
+                'memebrName.required' => 'Name of the Owner of the Organization is required.',
+                'memberEmail.required' => 'E-Mail ID is required.',
+                'memberEmail.email' => 'Please enter a valid E-Mail ID.',
+                'memberEmail.unique' => 'This E-Mail ID is already registered.',
+                'fileApplicantPhoto.required' => 'Applicant Photo is required.',
             ]);
 
             if ($validator->fails()) {
@@ -142,9 +143,25 @@ class MemberController extends Controller
             $infoPersonal->save();
 
             /*______________________/ InfoCompany \___________________*/
+            $importedCompanies = collect($request->input('imported_companies', []))
+                ->map(function ($row) {
+                    return [
+                        'company_name' => trim((string) ($row['company_name'] ?? '')),
+                        'address' => trim((string) ($row['address'] ?? '')),
+                        'product_name' => trim((string) ($row['product_name'] ?? '')),
+                        'country' => trim((string) ($row['country'] ?? '')),
+                    ];
+                })
+                ->filter(function ($row) {
+                    return $row['company_name'] !== '' || $row['address'] !== '' || $row['product_name'] !== '' || $row['country'] !== '';
+                })
+                ->values()
+                ->all();
+
             $infoCompany =new InfoCompany([
                 'companyName'=> $request->companyName,
                 'addressOrganization'=> $request->addressOrganization,
+                'warehouseAddress'=> $request->warehouseAddress,
                 'typeOwnership'=> $request->typeOwnership,
                 'typeBusiness'=> $request->typeBusiness,
 
@@ -154,18 +171,24 @@ class MemberController extends Controller
                 'eTinDate'=> $request->eTinDate,
                 'vatRegistrationNo'=> $request->vatRegistrationNo,
                 'vatRegistrationDate'=> $request->vatRegistrationDate,
+                'dlsLicenseNo'=> $request->dlsLicenseNo,
+                'dlsLicenseDate'=> $request->dlsLicenseDate,
                 'ircCertificateNo'=> $request->ircCertificateNo,
                 'ircCertificateDate'=> $request->ircCertificateDate,
                 'rjscIncorporationNo'=> $request->rjscIncorporationNo,
                 'rjscIncorporationDate'=> $request->rjscIncorporationDate,
+                'partnershipDetails'=> $request->partnershipDetails,
+                'multinationalDetails'=> $request->multinationalDetails,
+                'importedCompanies'=> $importedCompanies,
 
-                'poultryDairyFisheries'=> $request->poultryDairyFisheries,
+                'poultryDairyFisheries'=> $request->has('poultryDairyFisheries') ? 1 : 0,
                 'tradingBrandOthers'=> $request->tradingBrandOthers,
+                'majorBusinessActivity'=> $request->majorBusinessActivity ?: 'Import, Trading, Supply & Local Manufacture.',
 
-                'contactCompanyName'=> $request->contactCompanyName,
+                'contactCompanyName'=> $request->contactCompanyName ?? $request->companyName,
                 'contactCompanyAddress'=> $request->contactCompanyAddress,
                 'contactCompanyNumber'=> $request->contactCompanyNumber,
-                'contactCompanyEmail'=> $request->contactCompanyEmail,
+                'contactCompanyEmail'=> $request->contactCompanyEmail ?? $request->memberEmail,
 
                 'status' => 1,
                 'member_id' => $userId,
@@ -180,41 +203,27 @@ class MemberController extends Controller
             $infoOther->save();
 
             /*______________________/ InfoDocument \___________________*/
-            function uploadFile($request, $fieldName, $subfolder, $userId) {
-                if ($request->hasFile($fieldName)) {
-                    $uploadedFile = $request->file($fieldName);
-                    $extension = $uploadedFile->getClientOriginalExtension();
-                    $filenameToStore = strtoupper($fieldName) . '_' . time() . '.' . $extension;
-
-                    $folderPath = public_path("document/member/{$userId}/{$subfolder}");
-                    if (!File::exists($folderPath)) {
-                        File::makeDirectory($folderPath, 0777, true);
-                    }
-                    $uploadedFile->move($folderPath, $filenameToStore);
-
-                    return "document/member/{$userId}/{$subfolder}/{$filenameToStore}";
-                }
-                return null;
-            }
             $infoDocument = new InfoDocument([
-                'fileNomineePhoto'=> uploadFile($request, 'fileNomineePhoto', 'NomineePhoto', $userId),
-                'fileNomineeSignature'=> uploadFile($request, 'fileNomineeSignature', 'NomineeSignature', $userId),
-                'fileApplicantSignature'=> uploadFile($request, 'fileApplicantSignature', 'ApplicantSignature', $userId),
+                'fileNomineePhoto'=> $this->uploadMemberFile($request, 'fileNomineePhoto', 'NomineePhoto', $userId),
+                'fileNomineeSignature'=> $this->uploadMemberFile($request, 'fileNomineeSignature', 'NomineeSignature', $userId),
+                'fileApplicantSignature'=> $this->uploadMemberFile($request, 'fileApplicantSignature', 'ApplicantSignature', $userId),
 
-                'fileCompanyLogo'=> uploadFile($request, 'fileCompanyLogo', 'CompanyLogo', $userId),
-                'fileEducationCertificate'=> uploadFile($request, 'fileEducationCertificate', 'EducationCertificate', $userId),
-                'fileTradeLicense'=> uploadFile($request, 'fileTradeLicense', 'TradeLicense', $userId),
-                'fileTaxCertificate'=> uploadFile($request, 'fileTaxCertificate', 'TaxCertificate', $userId),
-                'fileImportCertificate'=> uploadFile($request, 'fileImportCertificate', 'ImportCertificate', $userId),
-                'fileVatRegistration'=> uploadFile($request, 'fileVatRegistration', 'VatRegistration', $userId),
-                'fileMemberNID'=> uploadFile($request, 'fileMemberNID', 'MemberNID', $userId),
-                'fileApplicantPhoto'=> uploadFile($request, 'fileApplicantPhoto', 'ApplicantPhoto', $userId),
-                'fileNomineeNID'=> uploadFile($request, 'fileNomineeNID', 'NomineeNID', $userId),
-                'fileVisitingCard'=> uploadFile($request, 'fileVisitingCard', 'VisitingCard', $userId),
-                'fileArticlesCopy'=> uploadFile($request, 'fileArticlesCopy', 'fileArticlesCopy', $userId),
-                'fileIncorporationCertificate'=> uploadFile($request, 'fileIncorporationCertificate', 'IncorporationCertificate', $userId),
-                'filePartnershipDeed'=> uploadFile($request, 'filePartnershipDeed', 'PartnershipDeed', $userId),
-                'fileIndentingLicense'=> uploadFile($request, 'fileIndentingLicense', 'IndentingLicense', $userId),
+                'fileCompanyLogo'=> $this->uploadMemberFile($request, 'fileCompanyLogo', 'CompanyLogo', $userId),
+                'fileEducationCertificate'=> $this->uploadMemberFile($request, 'fileEducationCertificate', 'EducationCertificate', $userId),
+                'fileTradeLicense'=> $this->uploadMemberFile($request, 'fileTradeLicense', 'TradeLicense', $userId),
+                'fileTaxCertificate'=> $this->uploadMemberFile($request, 'fileTaxCertificate', 'TaxCertificate', $userId),
+                'fileImportCertificate'=> $this->uploadMemberFile($request, 'fileImportCertificate', 'ImportCertificate', $userId),
+                'fileVatRegistration'=> $this->uploadMemberFile($request, 'fileVatRegistration', 'VatRegistration', $userId),
+                'fileDlsLicense'=> $this->uploadMemberFile($request, 'fileDlsLicense', 'DlsLicense', $userId),
+                'fileMemberNID'=> $this->uploadMemberFile($request, 'fileMemberNID', 'MemberNID', $userId),
+                'fileApplicantPhoto'=> $this->uploadMemberFile($request, 'fileApplicantPhoto', 'ApplicantPhoto', $userId),
+                'fileNomineeNID'=> $this->uploadMemberFile($request, 'fileNomineeNID', 'NomineeNID', $userId),
+                'fileVisitingCard'=> $this->uploadMemberFile($request, 'fileVisitingCard', 'VisitingCard', $userId),
+                'fileArticlesCopy'=> $this->uploadMemberFile($request, 'fileArticlesCopy', 'fileArticlesCopy', $userId),
+                'fileFormXiiX'=> $this->uploadMemberFile($request, 'fileFormXiiX', 'FormXiiX', $userId),
+                'fileIncorporationCertificate'=> $this->uploadMemberFile($request, 'fileIncorporationCertificate', 'IncorporationCertificate', $userId),
+                'filePartnershipDeed'=> $this->uploadMemberFile($request, 'filePartnershipDeed', 'PartnershipDeed', $userId),
+                'fileIndentingLicense'=> $this->uploadMemberFile($request, 'fileIndentingLicense', 'IndentingLicense', $userId),
 
                 'status' => 1,
                 'member_id' => $userId,
@@ -259,11 +268,11 @@ class MemberController extends Controller
             /*______________________/ Transaction Bank \___________________*/
             $infoBank = new InfoBank([
                 'bankBranceName'=> $request->bankBranceName,
-                'modePayment'=> $request->modePayment,
+                'modePayment'=> $request->modePayment ?? 'Bank',
                 'totalAmount'=> $request->totalAmount,
                 'paymentDate'=> $request->paymentDate,
                 'moneyReceiptNo'=> $request->moneyReceiptNo,
-                'slip'=> uploadFile($request, 'fileSlip', 'bank-info', $userId),
+                'slip'=> $this->uploadMemberFile($request, 'fileSlip', 'bank-info', $userId),
 
                 'status' => 0,
                 'member_id' => $userId,
@@ -305,16 +314,49 @@ class MemberController extends Controller
             // Commit the transaction if everything is successful
             DB::commit();
 
+            $thanksUrl = URL::temporarySignedRoute(
+                'member_register.thanks',
+                now()->addHours(24),
+                ['id' => $user->id]
+            );
+
             // Return message
-            return response()->json('success', 200);
+            return response()->json([
+                'status' => 'success',
+                'redirect_url' => $thanksUrl,
+            ], 200);
         } catch (PostTooLargeException $e) {
             DB::rollback();
-            \Log::error('Cash transaction error: ' . $e->getMessage());
+            Log::error('Cash transaction error: ' . $e->getMessage());
             return response()->json([
                 'error' => 'File size exceeds the limit',
                 'message' => 'The uploaded file size exceeds the allowed limit.',
             ], 422);
+        } catch (\Throwable $e) {
+            DB::rollback();
+            Log::error('Member registration error: ' . $e->getMessage());
+            return response()->json([
+                'error' => 'Registration failed',
+                'message' => 'Unable to save application. Please verify your inputs and try again.',
+            ], 500);
         }
+    }
+
+    public function thanks($id)
+    {
+        $user = User::with(['memberType', 'infoPersonal', 'infoCompany', 'infoDocument', 'infoBank'])->findOrFail($id);
+        $downloadUrl = URL::temporarySignedRoute(
+            'member_register.download',
+            now()->addHours(24),
+            ['id' => $user->id]
+        );
+
+        return view('frontend.pages.register_thanks', compact('user', 'downloadUrl'));
+    }
+
+    public function downloadPublicApplication($id)
+    {
+        return $this->generateMemberApplicationPdf($id);
     }
     /**--------------------------------------------------------------------
      * RENEW MEMBER
@@ -511,12 +553,79 @@ class MemberController extends Controller
      */
     public function downloadMemberInfo($id)
     {
-        $data = User::find($id);
-        $fileName = $data->name ?? 'document';
+        return $this->generateMemberApplicationPdf($id);
+    }
 
-        $pdf = PDF::loadView('layouts.pages.export.member-information', compact('data'))->setPaper('a4', 'portrait');
-        return $pdf->download($fileName . '.pdf');
-        // return view('layouts.pages.export.member-information', compact('data'));
+    private function generateMemberApplicationPdf($id)
+    {
+        $data = User::with(['memberType', 'infoPersonal', 'infoCompany', 'infoDocument', 'infoBank'])->findOrFail($id);
+        $rawName = $data->name ?? 'member_application';
+        $safeFileName = preg_replace('/[^A-Za-z0-9_\-]/', '_', trim($rawName)) ?: 'member_application';
+
+        $logoBase64 = $this->imageToBase64(public_path('images/logo.png'));
+        $applicantPhotoBase64 = $this->imageToBase64(
+            !empty($data->infoDocument->fileApplicantPhoto)
+                ? public_path($data->infoDocument->fileApplicantPhoto)
+                : null
+        );
+        $applicantSignatureBase64 = $this->imageToBase64(
+            !empty($data->infoDocument->fileApplicantSignature)
+                ? public_path($data->infoDocument->fileApplicantSignature)
+                : null
+        );
+
+        $pdf = PDF::loadView(
+            'layouts.pages.export.member-information',
+            compact('data', 'logoBase64', 'applicantPhotoBase64', 'applicantSignatureBase64')
+        )->setPaper('a4', 'portrait');
+
+        return $pdf->download($safeFileName . '_Application_Form.pdf');
+    }
+
+    private function imageToBase64(?string $absolutePath): ?string
+    {
+        if (empty($absolutePath) || !File::exists($absolutePath) || !is_readable($absolutePath)) {
+            return null;
+        }
+
+        $extension = strtolower(pathinfo($absolutePath, PATHINFO_EXTENSION));
+        $mime = match ($extension) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'svg' => 'image/svg+xml',
+            default => null,
+        };
+
+        if ($mime === null) {
+            return null;
+        }
+
+        return 'data:' . $mime . ';base64,' . base64_encode(File::get($absolutePath));
+    }
+
+    private function uploadMemberFile(Request $request, string $fieldName, string $subfolder, int $userId, ?string $oldFilePath = null): ?string
+    {
+        if ($request->hasFile($fieldName)) {
+            if ($oldFilePath && File::exists(public_path($oldFilePath))) {
+                File::delete(public_path($oldFilePath));
+            }
+
+            $uploadedFile = $request->file($fieldName);
+            $extension = $uploadedFile->getClientOriginalExtension();
+            $filenameToStore = strtoupper($fieldName) . '_' . time() . '.' . $extension;
+
+            $folderPath = public_path("document/member/{$userId}/{$subfolder}");
+            if (!File::exists($folderPath)) {
+                File::makeDirectory($folderPath, 0777, true);
+            }
+            $uploadedFile->move($folderPath, $filenameToStore);
+
+            return "document/member/{$userId}/{$subfolder}/{$filenameToStore}";
+        }
+
+        return $oldFilePath;
     }
 
     //=============================================

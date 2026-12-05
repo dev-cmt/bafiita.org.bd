@@ -11,6 +11,7 @@ class InfoCompany extends Model
     protected $fillable=[
         'companyName',
         'addressOrganization',
+        'warehouseAddress',
         'typeOwnership',
         'typeBusiness',
 
@@ -20,13 +21,19 @@ class InfoCompany extends Model
         'eTinDate',
         'vatRegistrationNo',
         'vatRegistrationDate',
+        'dlsLicenseNo',
+        'dlsLicenseDate',
         'ircCertificateNo',
         'ircCertificateDate',
         'rjscIncorporationNo',
         'rjscIncorporationDate',
+        'partnershipDetails',
+        'multinationalDetails',
+        'importedCompanies',
 
         'poultryDairyFisheries',
         'tradingBrandOthers',
+        'majorBusinessActivity',
 
         'contactCompanyName',
         'contactCompanyAddress',
@@ -37,5 +44,9 @@ class InfoCompany extends Model
 
         'status',
         'member_id',
+    ];
+
+    protected $casts = [
+        'importedCompanies' => 'array',
     ];
 }
