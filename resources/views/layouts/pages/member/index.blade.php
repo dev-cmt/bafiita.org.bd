@@ -12,9 +12,10 @@
                             <thead>
                             <tr>
                                 <th>#</th>
+                                <th>Image</th>
                                 <th>Name</th>
-                                <th>Email</th>
-                                <th>Phone Number</th>
+                                <th>Member Code</th>
+                                <th>Company</th>
                                 <th>Member Type</th>
                                 @canany('Super-Admin')
                                 <th>Approve By</th>
@@ -27,10 +28,11 @@
                             <tbody>
                                 @foreach ($data as $key=> $row)
                                 <tr>
+                                    <td>{{++$key}}</td>
                                     <td><img class="img-fluid" src="{{asset('public')}}/images/profile/{{ $row->profile_photo_path }}" width="40" height="40" alt=""></td>
                                     <td>{{$row->name}}</td>
-                                    <td>{{$row->email}}</td>
-                                    <td>{{ $row->infoPersonal->contact_number ?? 'null' }}</td>
+                                    <td>{{$row->member_code ?? ''}}</td>
+                                    <td>{{ $row->infoCompany->companyName ?? 'null' }}</td>
                                     <td>{{$row->memberType->name ?? 'null'}}</td>
                                     @canany('Super-Admin')
                                     <td>

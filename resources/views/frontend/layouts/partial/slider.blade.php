@@ -2,19 +2,55 @@
 <!-- ======= Hero Section ======= -->
 <section class="slider">
     <div class="hero-slider">
+         <!-- End Single Slider -->
+        <div class="single-slider" style="background-image:url('{{asset('public/images')}}/slide/slide-17.jpg')">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-7">
+                        {{-- <div class="text">
+                            <h1>An All-in-One<span> Indent Agent</span> for Your Business <span>Trust!</span></h1>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed nisl pellentesque, faucibus libero eu, gravida quam. </p>
+                            <div class="button">
+                                <a href="#" class="btn">Get Appointment</a>
+                                <a href="#" class="btn primary">Conatct Now</a>
+                            </div>
+                        </div> --}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Single Slider -->
+         <!-- End Single Slider -->
+        <div class="single-slider" style="background-image:url('{{asset('public/images')}}/slide/slide-18.jpg')">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-7">
+                        {{-- <div class="text">
+                            <h1>An All-in-One<span> Indent Agent</span> for Your Business <span>Trust!</span></h1>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed nisl pellentesque, faucibus libero eu, gravida quam. </p>
+                            <div class="button">
+                                <a href="#" class="btn">Get Appointment</a>
+                                <a href="#" class="btn primary">Conatct Now</a>
+                            </div>
+                        </div> --}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Single Slider -->
         <!-- Start Single Slider -->
         <div class="single-slider" style="background-image:url('{{asset('public/images')}}/slide/slide-1.jpg')">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="text-center mt-2">
-                            <div class="d-flex justify-content-center">
+                           {{-- <div class="d-flex justify-content-center">
                                 <img src="{{asset('public')}}/images/web_logo.png" alt="#" style="height:200px; width:200px;">
-                            </div>
+                            </div> --}}
                            {{-- <h1>Welcome to</h1>
                             <h1>BAFIITA</h1>
                             <h1>Bangladesh Agro Feed Ingredients Importers & Traders Association</h1>
-                            <p>An agro-based ingredients importers and traders association</p> --}}
+                            <p>An agro-based ingredients importers and traders association</p> --}} 
                         </div> 
                     </div>
                 </div>
@@ -244,6 +280,25 @@
         
         <!-- End Single Slider -->
         <div class="single-slider" style="background-image:url('{{asset('public/images')}}/slide/slide-14.jpg')">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-7">
+                        {{-- <div class="text">
+                            <h1>An All-in-One<span> Indent Agent</span> for Your Business <span>Trust!</span></h1>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed nisl pellentesque, faucibus libero eu, gravida quam. </p>
+                            <div class="button">
+                                <a href="#" class="btn">Get Appointment</a>
+                                <a href="#" class="btn primary">Conatct Now</a>
+                            </div>
+                        </div> --}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Single Slider -->
+        
+        <!-- End Single Slider -->
+        <div class="single-slider" style="background-image:url('{{asset('public/images')}}/slide/slide-15.jpg')">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-7">

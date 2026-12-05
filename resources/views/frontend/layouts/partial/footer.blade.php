@@ -43,8 +43,8 @@
                     <div class="single-footer">
                         <h2>Contact Us</h2>
                         <p>Adddress: Basic Rose Ville (1st Floor), Flat: B-1, Block: E, 1/10,
-Lalmatia Housing Estate, Satmasjid Road (Beside of City
-& Al-Noor Eye Hospital) Mohammadpur, Dhaka-1207</p><br>
+                        Lalmatia Housing Estate, Satmasjid Road (Beside of City
+                        & Al-Noor Eye Hospital) Mohammadpur, Dhaka-1207</p><br>
 						<p>Tele: +880 1727 212747</p>
 						<p>WhatsApp: +880 1727 212747</p>
 						<p>E-mail: bafiita.association@gmail.com</p>
@@ -60,7 +60,7 @@ Lalmatia Housing Estate, Satmasjid Road (Beside of City
             <div class="row">
                 <div class="col-lg-12 col-md-12 col-12">
                     <div class="copyright-content">
-                        <p>© 2025 All Rights Reserved by Bangladesh Agro Feed Ingredients Importers & Traders Association (BAFIITA) | <a href="webkutir.org" target="_blank">Design by: WebKutir</a> </p>
+                        <p>© 2026 All Rights Reserved by Bangladesh Agro Feed Ingredients Importers & Traders Association (BAFIITA) | <a href="webkutir.org" target="_blank">Design by: WebKutir</a> </p>
                     </div>
                 </div>
             </div>

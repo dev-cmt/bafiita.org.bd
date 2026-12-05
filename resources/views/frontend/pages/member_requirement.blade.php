@@ -5,9 +5,9 @@
         <div class="from-wrapper container">
             <!-- Header Logo -->
             <div class="d-flex justify-content-center mb-5">
-                <a href="{{route('/')}}" class="logo-link">
+                <!-- <a href="{{route('/')}}" class="logo-link">
                     <img src="{{asset('public/images')}}/logo.png" alt="BAFIITA Logo" class="img-fluid" style="max-width: 150px;">
-                </a>
+                </a>-->
             </div>
 
             <!-- Main Card -->

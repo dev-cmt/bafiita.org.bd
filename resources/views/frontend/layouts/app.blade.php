@@ -73,7 +73,8 @@
         <li>Branch Name: Asad Avenue Branch, Mohammadpur,<br>Dhaka-1207.</li>
         <div class="button">
             <a href="{{route('member_requirement')}}" target="_blank" class="btn">Member Requirement</a>
-            <a href="{{route('member_register.create')}}" target="_blank" class="btn">New Membership</a>
+            <a href="{{asset('public/images/Website form 2026 07-05-2026.pdf') }}" target="_blank" class="btn">Member Application Form (PDF)</a>
+            <a href="{{route('member_register.create')}}" target="_blank" class="btn">Online Application Form</a>
             <a href="{{route('member_renew.create')}}" target="_blank" class="btn">Renew Membership</a>
             <a href="{{route('login')}}" target="_blank" class="btn">Login</a>
         </div>
